@@ -3,9 +3,26 @@ public class EndStation extends Station {
         super(color, name);
     }
     public void makeEnd() {
-
+        if (next == null && prev != null) {
+            next = prev;
+        } 
+        else if (prev == null && next != null) {
+            prev = next;
+        }
     }
-    pubic String toString() {
-        
+    public void tostring() {
+        String prevName;
+        if (prev == null) {
+            prevName = "none";
+        } else {
+            prevName = prev.name;
+        }
+        String nextName;
+        if (next == null) {
+            nextName = "none";
+        } else {
+            nextName = next.name;
+        }
+        System.out.println("ENDSTATION " + name + ": " + color + " line, in service: " + inService + ", previous station: " + prevName + ", next station: " + nextName);
     }
 }
