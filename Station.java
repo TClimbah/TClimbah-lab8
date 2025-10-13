@@ -16,7 +16,8 @@ public class Station {
         this.prev = null;
         this.next = null;
     }
-    public void tostring() {
+    @Override
+    public String toString() {
         String prevName;
         if (prev == null) {
             prevName = "none";
@@ -29,7 +30,7 @@ public class Station {
         } else {
             nextName = next.name;
         }
-        System.out.println("STATION " + name + ": " + color + " line, in service: " + inService + ", previous station: " + prevName + ", next station: " + nextName);
+        return "STATION " + name + ": " + color + " line, in service: " + inService + ", previous station: " + prevName + ", next station: " + nextName;
     }
     public void addNext(Station s) {
         this.next = s;

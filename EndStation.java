@@ -10,7 +10,8 @@ public class EndStation extends Station {
             prev = next;
         }
     }
-    public void tostring() {
+    @Override
+    public String toString() {
         String prevName;
         if (prev == null) {
             prevName = "none";
@@ -23,6 +24,6 @@ public class EndStation extends Station {
         } else {
             nextName = next.name;
         }
-        System.out.println("ENDSTATION " + name + ": " + color + " line, in service: " + inService + ", previous station: " + prevName + ", next station: " + nextName);
+        return "ENDSTATION " + name + ": " + color + " line, in service: " + inService + ", previous station: " + prevName + ", next station: " + nextName;
     }
 }

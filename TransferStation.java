@@ -13,11 +13,14 @@ public class TransferStation extends Station {
     public void appendTransfers(StringBuilder sb) {
         for (Station s : otherStations) {
             sb.append("\t").append(s).append("\n");
-            if (s instanceof TransferStation) sb.append("\tTransfers:\n\n");
+            if (s instanceof TransferStation && !((TransferStation)s).otherStations.isEmpty()) {
+                sb.append("\tTransfers:\n\n");
+            }
         }
     }
 
-    public void tostring() {
+    @Override
+    public String toString() {
         String prevName;
         if (prev == null) {
             prevName = "none";
@@ -34,15 +37,15 @@ public class TransferStation extends Station {
         sb.append("TRANSFERSTATION ").append(name).append(": ").append(color).append(" line, in service: ").append(inService).append(", previous station: ").append(prevName).append(", next station: ").append(nextName).append("\n\tTransfers: \n");
 
     appendTransfers(sb);
-    System.out.print(sb.toString());
+    return sb.toString();
     }
 
     public void addTransferStationPrev(Station s) {
-        s.addNext(this);
+        s.next = this;
         otherStations.add(s);
     }
     public void addTransferStationNext(Station s) {
-        this.addNext(s);
+        s.prev = this;
         otherStations.add(s);
     }
     public int tripLength(Station dStation) {
@@ -69,13 +72,18 @@ public class TransferStation extends Station {
                 return d + 1;
             }
         // tries all other stations connected to the transfer station
-        for (Station s : otherStations) {
-                if (!visited.contains(s)) {
-                    d = s.tripLength(dStation);
-                    if (d >= 0) return 1 + d;
+        if (this instanceof TransferStation) {
+            for (Station t : ((TransferStation)this).otherStations) {
+                if (!visited.contains(t)) {
+                    int res = t.tripLength2(dStation, visited);
+                    if (res != -1) {
+                        return 1 + res;
+                    }
                 }
             }
         }
-        return -1;
+        
+    }
+    return -1;
     }
 }
