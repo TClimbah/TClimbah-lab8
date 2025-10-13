@@ -65,8 +65,17 @@ public class MetroSimulator{
 
 	public static EndStation makeOrangeLine(){
 		va_square.connect(clarendon);
-		
-		//connect the other stations here
+    	clarendon.connect(court_house);
+    	court_house.connect(rosslyn);
+    	rosslyn.connect(foggy_bottom);
+    	foggy_bottom.connect(farragut_west);
+    	farragut_west.connect(mcpherson_square);
+    	mcpherson_square.connect(metro_center);
+    	metro_center.connect(federal_triangle);
+    	federal_triangle.connect(smithsonian);
+
+    	va_square.makeEnd();
+    	smithsonian.makeEnd();
 
 		return va_square;
 
@@ -74,17 +83,29 @@ public class MetroSimulator{
 
 	public static EndStation makeRedLine(){
 		woodley_park.connect(dupont_circle);
-		
-		//connect the other stations here
-
+		dupont_circle.connect(farragut_north);
+		farragut_north.connect(metro_center);
+		Station after = gallery_place;
+		metro_center.addTransferStationPrev(farragut_north);
+		metro_center.addTransferStationNext(after);
+		after.connect(judiciary_square);
+	
+		woodley_park.makeEnd();
+		judiciary_square.makeEnd();
 		return woodley_park;
 	}
 
 	public static EndStation makePurpleLine(){
 		s1.connect(s2);
-		
-		//connect the other stations here
-
+		s2.connect(s3);
+		s3.connect(metro_center);
+		Station after = s4;
+		metro_center.addTransferStationPrev(s3);
+		metro_center.addTransferStationNext(after);
+		after.connect(s5);
+	
+		s1.makeEnd();
+		s5.makeEnd();
 		return s1;
 	}
 }
