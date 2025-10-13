@@ -101,6 +101,7 @@ public class MetroSimulator{
 		((TransferStation) metro_center).addTransferStationPrev(s3);
 		((TransferStation) metro_center).addTransferStationNext(s4);
 		s4.connect(s5);
+		
 		s1.makeEnd();
 		s5.makeEnd();
 		return s1;
