@@ -16,6 +16,15 @@ public class Station {
     public boolean isAvailable() {
         return true;
     }
+    public void switchAvailable() {
 
-    
+    }
+    public void connect(Station s) {
+    }
+    public boolean equals(Station s) {
+        return false;
+    }
+    public int tripLength(Station dStation) {
+        return 0;
+    }
 }
